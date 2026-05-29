@@ -1,4 +1,4 @@
-const { DB_USER, DB_PASSWORD, DB_HOST, DB_NAME } = require("./env");
+const { DB_USER, DB_PASSWORD, DB_HOST, DB_NAME, DB_PORT } = require("./env");
 const { Client } = require("pg");
 
 const client = new Client({
@@ -6,6 +6,7 @@ const client = new Client({
   password: DB_PASSWORD,
   host: DB_HOST,
   database: DB_NAME,
+  port: DB_PORT,
 });
 
 module.exports = client;
