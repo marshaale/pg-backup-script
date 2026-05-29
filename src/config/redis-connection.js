@@ -7,4 +7,4 @@ const connection = new IoRedis({
   maxRetriesPerRequest: null,
 });
 
-export default connection;
+module.exports = connection;
