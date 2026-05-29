@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "backup": "node src/app.js",
+    "worker": "node src/worker/worker.js",
+    "test": "node --check src/app.js && node --check src/worker/worker.js && node --check src/queue/backup-queue.js && node --check src/queue/constants.js && node --check src/services/create-backup.js && node --check src/utils/backup-paths.js && node --check src/utils/env.js && node --check src/utils/pg-dump.js",
+    "format": "prettier --preview --write ."
   },
   "keywords": [],
   "author": "",
@@ -14,9 +17,11 @@
     "@aws-sdk/client-s3": "^3.1056.0",
     "bullmq": "^5.77.6",
     "dotenv": "^17.4.2",
-    "install": "^0.13.0",
     "ioredis": "^5.11.0",
-    "npm": "^11.16.0",
     "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "prettier": "^3.8.3"
   }
 }
