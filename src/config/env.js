@@ -13,6 +13,7 @@ const DO_SPACES_BUCKET = process.env.DO_SPACES_BUCKET;
 const DO_SPACES_REGION = process.env.DO_SPACES_REGION;
 const DO_SPACES_ENDPOINT = process.env.DO_SPACES_ENDPOINT;
 const BACKUP_STORAGE_DIR = process.env.BACKUP_STORAGE_DIR;
+const CRON_SCHEDULE = process.env.CRON_SCHEDULE || "0 2 * * *";
 
 module.exports = {
   DB_HOST,
@@ -28,4 +29,5 @@ module.exports = {
   DO_SPACES_REGION,
   DO_SPACES_ENDPOINT,
   BACKUP_STORAGE_DIR,
+  CRON_SCHEDULE,
 };

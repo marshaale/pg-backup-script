@@ -9,6 +9,7 @@ const {
 const { createBackupPaths } = require("../utils/backup-paths");
 const { assertRequiredEnv } = require("../utils/env");
 const { runPgDump } = require("../utils/pg-dump");
+const { logger } = require("../utils/logger");
 
 const requiredEnv = {
   DB_HOST,
@@ -26,7 +27,7 @@ async function createLocalBackup() {
 
   await fs.promises.mkdir(localDirectory, { recursive: true });
 
-  console.log(`[backup] creating local PostgreSQL dump at ${localPath}`);
+  logger.info("backup", `creating local PostgreSQL dump at ${localPath}`);
   await runPgDump(
     {
       host: DB_HOST,
@@ -37,7 +38,7 @@ async function createLocalBackup() {
     },
     localPath,
   );
-  console.log(`[backup] local dump created: ${localPath}`);
+  logger.info("backup", `local dump created: ${localPath}`);
 
   return {
     backupDate,

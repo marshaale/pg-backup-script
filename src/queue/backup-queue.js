@@ -1,6 +1,7 @@
 const { Queue, QueueEvents } = require("bullmq");
 const connection = require("../config/redis-connection");
 const { BACKUP_QUEUE_NAME } = require("./constants");
+const { logger } = require("../utils/logger");
 
 const backupQueue = new Queue(BACKUP_QUEUE_NAME, {
   connection,
@@ -24,18 +25,19 @@ const backupQueue = new Queue(BACKUP_QUEUE_NAME, {
 const backupQueueEvents = new QueueEvents(BACKUP_QUEUE_NAME, { connection });
 
 backupQueueEvents.on("completed", ({ jobId }) => {
-  console.log(`[queue] backup job ${jobId} completed`);
+  logger.info("queue", `backup job ${jobId} completed`);
 });
 
 backupQueueEvents.on("failed", ({ jobId, failedReason }) => {
-  console.error(`[queue] backup job ${jobId} failed: ${failedReason}`);
+  logger.error("queue", `backup job ${jobId} failed`, failedReason);
 });
 
 async function dispatchBackupJob(metadata) {
   const job = await backupQueue.add("upload-postgres-backup", metadata);
 
-  console.log(
-    `[queue] dispatched backup job ${job.id}: ${metadata.localPath} -> ${metadata.objectKey}`,
+  logger.info(
+    "queue",
+    `dispatched backup job ${job.id}: ${metadata.localPath} -> ${metadata.objectKey}`,
   );
 
   return job;

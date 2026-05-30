@@ -44,7 +44,6 @@ function toSafeTimestamp(date) {
  * @returns {string} returns.objectKey - Remote object storage key.
  */
 function createBackupPaths(dbName, date = new Date()) {
-  
   const fileName = `${dbName}-${toSafeTimestamp(date)}.sql`;
   const backupDate = toDateDirectory(date);
   const localDirectory = path.join(storageRoot, backupDate);
