@@ -3,6 +3,7 @@ const { Worker } = require("bullmq");
 const connection = require("../config/redis-connection");
 const { writeObject } = require("../config/space-client");
 const { BACKUP_QUEUE_NAME } = require("../queue/constants");
+const { logger } = require("../utils/logger");
 
 const worker = new Worker(
   BACKUP_QUEUE_NAME,
@@ -14,8 +15,9 @@ const worker = new Worker(
     }
 
     await job.log(`Uploading ${localPath} to ${objectKey}`);
-    console.log(
-      `[worker] uploading job ${job.id}: ${localPath} -> ${objectKey}`,
+    logger.info(
+      "worker",
+      `uploading job ${job.id}: ${localPath} -> ${objectKey}`,
     );
 
     await writeObject(objectKey, fs.createReadStream(localPath), {
@@ -31,7 +33,7 @@ const worker = new Worker(
     await fs.promises.unlink(localPath);
     await job.log(`Deleted local backup ${localPath}`);
 
-    console.log(`[worker] uploaded and deleted local backup for job ${job.id}`);
+    logger.info("worker", `uploaded and deleted local backup for job ${job.id}`);
 
     return {
       objectKey,
@@ -45,18 +47,19 @@ const worker = new Worker(
 );
 
 worker.on("completed", (job, result) => {
-  console.log(
-    `[worker] job ${job.id} completed: ${result.deletedLocalPath} -> ${result.objectKey}`,
+  logger.info(
+    "worker",
+    `job ${job.id} completed: ${result.deletedLocalPath} -> ${result.objectKey}`,
   );
 });
 
 worker.on("failed", (job, error) => {
   const jobId = job ? job.id : "unknown";
-  console.error(`[worker] job ${jobId} failed:`, error);
+  logger.error("worker", `job ${jobId} failed`, error);
 });
 
 worker.on("error", (error) => {
-  console.error("[worker] worker error:", error);
+  logger.error("worker", "worker error", error);
 });
 
 process.on("SIGINT", async () => {
@@ -71,4 +74,4 @@ process.on("SIGTERM", async () => {
   process.exit(0);
 });
 
-console.log(`[worker] listening for ${BACKUP_QUEUE_NAME} jobs`);
+logger.info("worker", `listening for ${BACKUP_QUEUE_NAME} jobs`);
