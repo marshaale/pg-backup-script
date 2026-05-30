@@ -2,32 +2,38 @@ const cron = require("node-cron");
 const { createLocalBackup } = require("./services/create-backup");
 const { dispatchBackupJob, closeBackupQueue } = require("./queue/backup-queue");
 const { CRON_SCHEDULE } = require("./config/env");
+const { logger } = require("./utils/logger");
+const { scheduleLogCleanup } = require("./utils/log-cleanup");
 
 async function runBackup() {
   const metadata = await createLocalBackup();
   const job = await dispatchBackupJob(metadata);
 
-  console.log(`[backup] queued upload job ${job.id}`);
+  logger.info("backup", `queued upload job ${job.id}`);
 }
 
 function main() {
+  // Schedule daily log cleanup
+  scheduleLogCleanup();
+
   cron.schedule(CRON_SCHEDULE, async () => {
-    console.log(
-      `[backup] running scheduled backup at ${new Date().toISOString()}`,
+    logger.info(
+      "backup",
+      `running scheduled backup at ${new Date().toISOString()}`,
     );
     try {
       await runBackup();
     } catch (error) {
-      console.error("[backup] scheduled backup failed:", error);
+      logger.error("backup", "scheduled backup failed", error);
     }
   });
 
-  console.log("[backup] cron job scheduled, process running...");
+  logger.info("backup", "cron job scheduled, process running...");
 
   // Run immediately on startup
-  console.log("[backup] running initial backup...");
+  logger.info("backup", "running initial backup...");
   runBackup().catch((error) => {
-    console.error("[backup] initial backup failed:", error);
+    logger.error("backup", "initial backup failed", error);
   });
 }
 
@@ -35,13 +41,13 @@ main();
 
 // Handle graceful shutdown
 process.on("SIGINT", async () => {
-  console.log("[backup] shutting down...");
+  logger.info("backup", "shutting down...");
   await closeBackupQueue();
   process.exit(0);
 });
 
 process.on("SIGTERM", async () => {
-  console.log("[backup] shutting down...");
+  logger.info("backup", "shutting down...");
   await closeBackupQueue();
   process.exit(0);
 });
