@@ -49,46 +49,58 @@ Copy `.env.example` to `.env` and configure the following variables:
 
 ### PostgreSQL
 
-| Variable | Description |
-|----------|-------------|
-| `DB_HOST` | PostgreSQL host |
-| `DB_PORT` | PostgreSQL port (default: 5432) |
-| `DB_NAME` | Database name to backup |
-| `DB_USER` | Database username |
-| `DB_PASSWORD` | Database password |
+| Variable      | Description                     |
+| ------------- | ------------------------------- |
+| `DB_HOST`     | PostgreSQL host                 |
+| `DB_PORT`     | PostgreSQL port (default: 5432) |
+| `DB_NAME`     | Database name to backup         |
+| `DB_USER`     | Database username               |
+| `DB_PASSWORD` | Database password               |
 
 ### Redis
 
-| Variable | Description |
-|----------|-------------|
-| `RD_HOST` | Redis host |
+| Variable  | Description                |
+| --------- | -------------------------- |
+| `RD_HOST` | Redis host                 |
 | `RD_PORT` | Redis port (default: 6379) |
 
 ### DigitalOcean Spaces
 
-| Variable | Description |
-|----------|-------------|
-| `DO_SPACES_KEY` | Spaces access key |
-| `DO_SPACES_SECRET` | Spaces secret key |
-| `DO_SPACES_BUCKET` | Spaces bucket name |
-| `DO_SPACES_REGION` | Spaces region (e.g., `nyc3`) |
-| `DO_SPACES_ENDPOINT` | Spaces endpoint URL |
+| Variable             | Description                  |
+| -------------------- | ---------------------------- |
+| `DO_SPACES_KEY`      | Spaces access key            |
+| `DO_SPACES_SECRET`   | Spaces secret key            |
+| `DO_SPACES_BUCKET`   | Spaces bucket name           |
+| `DO_SPACES_REGION`   | Spaces region (e.g., `nyc3`) |
+| `DO_SPACES_ENDPOINT` | Spaces endpoint URL          |
 
 ### Optional
 
-| Variable | Description |
-|----------|-------------|
+| Variable             | Description                                                    |
+| -------------------- | -------------------------------------------------------------- |
 | `BACKUP_STORAGE_DIR` | Local directory for temp backup files (default: `src/storage`) |
+| `CRON_SCHEDULE`      | Cron schedule expression (default: `* * * * *` - every minute) |
 
 ## Usage
 
-### Run the Backup
+### Run the Backup (with Cron)
 
-Creates a local PostgreSQL dump and queues it for upload:
+Starts the backup script with a cron schedule. The process runs continuously and executes backups according to `CRON_SCHEDULE`:
 
 ```bash
 npm run backup
 ```
+
+An initial backup runs immediately on startup.
+
+### Cron Schedule Examples
+
+| Schedule      | Description                        |
+| ------------- | ---------------------------------- |
+| `* * * * *`   | Every minute (default for testing) |
+| `0 * * * *`   | Every hour                         |
+| `0 2 * * *`   | Daily at 2:00 AM                   |
+| `0 */6 * * *` | Every 6 hours                      |
 
 ### Run the Worker
 
@@ -141,11 +153,13 @@ src/
 ## Output Format
 
 Local backups are saved as:
+
 ```
 {storage_dir}/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
 ```
 
 Spaces object keys follow:
+
 ```
 backups/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
 ```

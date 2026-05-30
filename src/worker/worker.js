@@ -33,7 +33,10 @@ const worker = new Worker(
     await fs.promises.unlink(localPath);
     await job.log(`Deleted local backup ${localPath}`);
 
-    logger.info("worker", `uploaded and deleted local backup for job ${job.id}`);
+    logger.info(
+      "worker",
+      `uploaded and deleted local backup for job ${job.id}`,
+    );
 
     return {
       objectKey,

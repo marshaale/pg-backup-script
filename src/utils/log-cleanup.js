@@ -51,10 +51,7 @@ function scheduleLogCleanup(cronExpression = "0 3 * * *") {
     logger.info("log-cleanup", "Starting daily log cleanup...");
     try {
       const deletedCount = await cleanupOldLogs();
-      logger.info(
-        "log-cleanup",
-        `Cleaned up ${deletedCount} old log file(s)`,
-      );
+      logger.info("log-cleanup", `Cleaned up ${deletedCount} old log file(s)`);
     } catch (error) {
       logger.error("log-cleanup", "Log cleanup failed", error);
     }
