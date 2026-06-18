@@ -35,6 +35,7 @@ function toSafeTimestamp(date) {
  * Uses consistent date/file layout for both local and remote storage,
  * enabling traceability between disk and object storage.
  * @param {string} dbName - Name of the database being backed up.
+ * @param {string} dbType - Database type (mysql or postgresql).
  * @param {Date} [date=new Date()] - Optional date for the backup (defaults to now).
  * @returns {Object} Path components: backupDate, fileName, localDirectory, localPath, objectKey.
  * @returns {string} returns.backupDate - Date string (YYYY-MM-DD).
@@ -43,12 +44,12 @@ function toSafeTimestamp(date) {
  * @returns {string} returns.localPath - Full local file path.
  * @returns {string} returns.objectKey - Remote object storage key.
  */
-function createBackupPaths(dbName, date = new Date()) {
+function createBackupPaths(dbName, dbType, date = new Date()) {
   const fileName = `${dbName}-${toSafeTimestamp(date)}.sql`;
   const backupDate = toDateDirectory(date);
-  const localDirectory = path.join(storageRoot, backupDate);
+  const localDirectory = path.join(storageRoot, dbType, dbName, backupDate);
   const localPath = path.join(localDirectory, fileName);
-  const objectKey = `backups/${backupDate}/${fileName}`;
+  const objectKey = `backups/${dbType}/${dbName}/${backupDate}/${fileName}`;
 
   return {
     backupDate,
@@ -63,6 +64,7 @@ function createBackupPaths(dbName, date = new Date()) {
  * Creates backup paths for a given database.
  * @function createBackupPaths
  * @param {string} dbName - Name of the database being backed up.
+ * @param {string} dbType - Database type (mysql or postgresql).
  * @param {Date} [date] - Optional date for the backup.
  * @returns {Object} Path components for the backup.
  */

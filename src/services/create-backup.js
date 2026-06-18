@@ -34,7 +34,7 @@ async function createLocalBackup() {
   assertRequiredEnv(dbLabel, requiredEnv);
 
   const { backupDate, fileName, localDirectory, localPath, objectKey } =
-    createBackupPaths(DB_NAME);
+    createBackupPaths(DB_NAME, DATABASE_CONNECTION);
 
   await fs.promises.mkdir(localDirectory, { recursive: true });
 
