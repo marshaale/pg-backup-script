@@ -160,17 +160,60 @@ src/
 
 ## Output Format
 
-Local backups are saved as:
+Backups are organized by database type, database name, and date. This allows multiple databases to be stored in the same DigitalOcean Space with a clean, hierarchical structure.
+
+### Local Storage
 
 ```
-{storage_dir}/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
+{BACKUP_STORAGE_DIR}/{database_type}/{database_name}/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
 ```
 
-Spaces object keys follow:
+**Example:**
+```
+storage/postgresql/mydrive/2026-06-18/mydrive-2026-06-18T08-00-00-024Z.sql
+storage/mysql/database1/2026-06-18/database1-2026-06-18T08-30-00-025Z.sql
+```
+
+### DigitalOcean Spaces
 
 ```
-backups/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
+backups/{database_type}/{database_name}/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
 ```
+
+**Example:**
+```
+backups/postgresql/mydrive/2026-06-18/mydrive-2026-06-18T08-00-00-024Z.sql
+backups/mysql/database1/2026-06-18/database1-2026-06-18T08-30-00-025Z.sql
+```
+
+### Structure Overview
+
+```
+storage/
+├── mysql/
+│   └── {database_name}/
+│       └── {YYYY-MM-DD}/
+│           └── {dbName}-{timestamp}.sql
+└── postgresql/
+    └── {database_name}/
+        └── {YYYY-MM-DD}/
+            └── {dbName}-{timestamp}.sql
+
+backups/ (in DigitalOcean Spaces)
+├── mysql/
+│   └── {database_name}/
+│       └── {YYYY-MM-DD}/
+│           └── {dbName}-{timestamp}.sql
+└── postgresql/
+    └── {database_name}/
+        └── {YYYY-MM-DD}/
+            └── {dbName}-{timestamp}.sql
+```
+
+This structure enables:
+- Multiple databases of different types in one Space
+- Easy navigation and manual file retrieval
+- Clear organization by database type, name, and date
 
 ## Log Files
 
