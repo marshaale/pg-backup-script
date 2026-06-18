@@ -5,6 +5,27 @@ const { writeObject } = require("../config/space-client");
 const { BACKUP_QUEUE_NAME } = require("../queue/constants");
 const { logger } = require("../utils/logger");
 
+// Maximum allowed backup file size (10 GB)
+const MAX_BACKUP_SIZE_BYTES = 10 * 1024 * 1024 * 1024;
+
+/**
+ * Validates that the backup file exists and is within size limits.
+ * @param {string} localPath - Path to the backup file.
+ * @returns {Promise<{size: number, stats: fs.Stats}>} File stats.
+ * @throws {Error} If file doesn't exist or exceeds size limit.
+ */
+async function validateBackupFile(localPath) {
+  const stats = await fs.promises.stat(localPath);
+
+  if (stats.size > MAX_BACKUP_SIZE_BYTES) {
+    throw new Error(
+      `Backup file too large: ${stats.size} bytes (max: ${MAX_BACKUP_SIZE_BYTES} bytes)`,
+    );
+  }
+
+  return { size: stats.size, stats };
+}
+
 const worker = new Worker(
   BACKUP_QUEUE_NAME,
   async (job) => {
@@ -13,6 +34,13 @@ const worker = new Worker(
     if (!localPath || !objectKey) {
       throw new Error("Backup job is missing localPath or objectKey");
     }
+
+    // Validate file exists and check size before upload
+    const { size } = await validateBackupFile(localPath);
+    const sizeMB = (size / (1024 * 1024)).toFixed(2);
+
+    await job.log(`File size: ${sizeMB} MB`);
+    logger.info("worker", `backup size: ${sizeMB} MB for ${localPath}`);
 
     await job.log(`Uploading ${localPath} to ${objectKey}`);
     logger.info(
@@ -26,6 +54,7 @@ const worker = new Worker(
         "backup-date": String(backupDate || ""),
         "database-name": String(dbName || ""),
         "file-name": String(fileName || ""),
+        "file-size-bytes": String(size),
       },
     });
 
@@ -41,6 +70,7 @@ const worker = new Worker(
     return {
       objectKey,
       deletedLocalPath: localPath,
+      fileSizeBytes: size,
     };
   },
   {
