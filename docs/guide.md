@@ -35,14 +35,14 @@ Copy `.env.example` to `.env` and configure the following variables:
 
 ### Database Connection
 
-| Variable             | Description                                             |
-| -------------------- | ------------------------------------------------------- |
-| `DATABASE_CONNECTION`| Database type: `postgresql` or `mysql` (default: postgresql) |
-| `DB_HOST`            | Database host                                          |
-| `DB_PORT`            | Database port (default: 5432 for PostgreSQL, 3306 for MySQL) |
-| `DB_NAME`            | Database name to backup                                |
-| `DB_USER`            | Database username                                      |
-| `DB_PASSWORD`        | Database password                                      |
+| Variable              | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| `DATABASE_CONNECTION` | Database type: `postgresql` or `mysql` (default: postgresql) |
+| `DB_HOST`             | Database host                                                |
+| `DB_PORT`             | Database port (default: 5432 for PostgreSQL, 3306 for MySQL) |
+| `DB_NAME`             | Database name to backup                                      |
+| `DB_USER`             | Database username                                            |
+| `DB_PASSWORD`         | Database password                                            |
 
 ### Redis
 
@@ -63,9 +63,9 @@ Copy `.env.example` to `.env` and configure the following variables:
 
 ### Optional
 
-| Variable             | Description                                                    |
-| -------------------- | -------------------------------------------------------------- |
-| `BACKUP_STORAGE_DIR` | Local directory for temp backup files (default: `src/storage`) |
+| Variable             | Description                                                        |
+| -------------------- | ------------------------------------------------------------------ |
+| `BACKUP_STORAGE_DIR` | Local directory for temp backup files (default: `src/storage`)     |
 | `CRON_SCHEDULE`      | Cron schedule expression (default: `0 2 * * *` - daily at 2:00 AM) |
 
 ## Usage
@@ -82,12 +82,12 @@ An initial backup runs immediately on startup.
 
 ### Cron Schedule Examples
 
-| Schedule      | Description                        |
-| ------------- | ---------------------------------- |
-| `* * * * *`   | Every minute (for testing)        |
-| `0 * * * *`   | Every hour                         |
-| `0 2 * * *`   | Daily at 2:00 AM                   |
-| `0 */6 * * *` | Every 6 hours                      |
+| Schedule      | Description                |
+| ------------- | -------------------------- |
+| `* * * * *`   | Every minute (for testing) |
+| `0 * * * *`   | Every hour                 |
+| `0 2 * * *`   | Daily at 2:00 AM           |
+| `0 */6 * * *` | Every 6 hours              |
 
 ### Run the Worker
 
@@ -121,6 +121,7 @@ DB_PORT=3306
 ```
 
 Make sure the corresponding command-line tool is installed:
+
 - **PostgreSQL**: `pg_dump` must be available
 - **MySQL**: `mysqldump` must be available
 
@@ -169,6 +170,7 @@ Backups are organized by database type, database name, and date. This allows mul
 ```
 
 **Example:**
+
 ```
 storage/postgresql/mydrive/2026-06-18/mydrive-2026-06-18T08-00-00-024Z.sql
 storage/mysql/database1/2026-06-18/database1-2026-06-18T08-30-00-025Z.sql
@@ -181,6 +183,7 @@ backups/{database_type}/{database_name}/{YYYY-MM-DD}/{dbName}-{timestamp}.sql
 ```
 
 **Example:**
+
 ```
 backups/postgresql/mydrive/2026-06-18/mydrive-2026-06-18T08-00-00-024Z.sql
 backups/mysql/database1/2026-06-18/database1-2026-06-18T08-30-00-025Z.sql
@@ -211,6 +214,7 @@ backups/ (in DigitalOcean Spaces)
 ```
 
 This structure enables:
+
 - Multiple databases of different types in one Space
 - Easy navigation and manual file retrieval
 - Clear organization by database type, name, and date
