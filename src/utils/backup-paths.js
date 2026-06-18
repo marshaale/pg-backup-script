@@ -26,7 +26,9 @@ function sanitizePathComponent(str, fieldName) {
 
   // Check for path traversal attempts
   if (str.includes("..")) {
-    throw new Error(`${fieldName} cannot contain path traversal (..): "${str}"`);
+    throw new Error(
+      `${fieldName} cannot contain path traversal (..): "${str}"`,
+    );
   }
 
   // Remove null bytes and trim whitespace

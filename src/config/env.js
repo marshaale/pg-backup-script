@@ -33,8 +33,13 @@ function validateEnv() {
   if (!DB_PASSWORD) errors.push("DB_PASSWORD is required");
 
   // Validate DB_NAME for path safety (early detection)
-  if (DB_NAME && (DB_NAME.includes("..") || DB_NAME.includes("/") || DB_NAME.includes("\\"))) {
-    errors.push(`DB_NAME contains invalid characters: "${DB_NAME}". Avoid /, \\, and ..`);
+  if (
+    DB_NAME &&
+    (DB_NAME.includes("..") || DB_NAME.includes("/") || DB_NAME.includes("\\"))
+  ) {
+    errors.push(
+      `DB_NAME contains invalid characters: "${DB_NAME}". Avoid /, \\, and ..`,
+    );
   }
 
   // Required Redis variables
@@ -49,7 +54,9 @@ function validateEnv() {
 
   // Validate DATABASE_CONNECTION
   if (!VALID_DATABASE_TYPES.includes(DATABASE_CONNECTION)) {
-    errors.push(`DATABASE_CONNECTION must be one of: ${VALID_DATABASE_TYPES.join(", ")}`);
+    errors.push(
+      `DATABASE_CONNECTION must be one of: ${VALID_DATABASE_TYPES.join(", ")}`,
+    );
   }
 
   if (errors.length > 0) {
