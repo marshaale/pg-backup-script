@@ -1,3 +1,9 @@
 {
-  "cSpell.words": ["bullmq", "dbname", "digitaloceanspaces", "PGPASSWORD"]
+  "cSpell.words": [
+    "bullmq",
+    "dbname",
+    "digitaloceanspaces",
+    "Mysqldump",
+    "PGPASSWORD"
+  ]
 }

@@ -1,12 +1,15 @@
 {
   "name": "backup-script",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "backup": "node src/app.js",
     "worker": "node src/worker/worker.js",
-    "test": "node --check src/app.js && node --check src/worker/worker.js && node --check src/queue/backup-queue.js && node --check src/queue/constants.js && node --check src/services/create-backup.js && node --check src/utils/backup-paths.js && node --check src/utils/env.js && node --check src/utils/pg-dump.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:legacy": "node --check src/app.js && node --check src/worker/worker.js && node --check src/queue/backup-queue.js && node --check src/queue/constants.js && node --check src/services/create-backup.js && node --check src/utils/backup-paths.js && node --check src/utils/env.js && node --check src/utils/pg-dump.js",
     "format": "prettier --preview --write ."
   },
   "keywords": [],
@@ -18,11 +21,11 @@
     "bullmq": "^5.77.6",
     "dotenv": "^17.4.2",
     "ioredis": "^5.11.0",
-    "node-cron": "^3.0.3",
-    "pg": "^8.21.0"
+    "node-cron": "^4.2.1"
   },
   "devDependencies": {
     "@types/node": "^25.9.1",
-    "prettier": "^3.8.3"
+    "prettier": "^3.8.3",
+    "vitest": "^4.1.9"
   }
 }
